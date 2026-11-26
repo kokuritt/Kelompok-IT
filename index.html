@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kokurikuler SD Islam Al Falah</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 1rem;
+        }
+        @media (min-width: 640px) { .masonry-grid { column-count: 2; } }
+        @media (min-width: 1024px) { .masonry-grid { column-count: 3; } }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- ================= HALAMAN LOGIN ================= -->
+    <div id="page-login" class="fixed inset-0 z-50 bg-slate-900/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-800 rounded-3xl p-8 max-w-md w-full shadow-2xl border border-slate-200 dark:border-slate-700 space-y-6 text-center">
+            <div class="w-16 h-16 bg-emerald-600 rounded-2xl flex items-center justify-center text-white font-bold text-2xl shadow-lg shadow-emerald-600/30 mx-auto">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <div>
+                <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Al Falah Talent</h2>
+                <p class="text-xs text-emerald-600 dark:text-emerald-400 font-medium mt-1">Silakan Masuk untuk Mengakses Galeri Kokurikuler</p>
+            </div>
+            <form onsubmit="handleLogin(event)" class="space-y-4 text-left">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Nama Pengguna</label>
+                    <input type="text" id="loginUsername" required placeholder="Masukkan username..." class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">PIN / Kata Sandi</label>
+                    <input type="password" id="loginPassword" required placeholder="Masukkan password..." class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                </div>
+                <div id="loginError" class="hidden text-xs text-red-500 font-semibold text-center">
+                    Username atau Password salah! Silakan coba lagi.
+                </div>
+                <button type="submit" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-lg shadow-emerald-600/30 transition-colors text-sm">
+                    Masuk ke Beranda
+                </button>
+            </form>
+            <p class="text-[11px] text-slate-400">SD Islam Al Falah • Tahun Ajaran 2026/2027</p>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <header class="sticky top-0 z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="showPage('beranda')">
+                <div class="w-12 h-12 bg-emerald-600 rounded-2xl flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-emerald-600/30">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-lg sm:text-xl tracking-tight text-slate-900 dark:text-white leading-tight">Al Falah Talent Hub</h1>
+                    <p class="text-xs text-emerald-600 dark:text-emerald-400 font-medium">Galeri Kokurikuler SD Islam Al Falah</p>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex items-center space-x-1">
+                <button onclick="showPage('beranda')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all text-emerald-600 bg-emerald-50 dark:bg-emerald-950/50 dark:text-emerald-400" data-target="beranda">
+                    <i class="fa-solid fa-house mr-2"></i> Beranda
+                </button>
+                <button onclick="showPage('kokurikuler')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white" data-target="kokurikuler">
+                    <i class="fa-solid fa-masks-theater mr-2"></i> Kokurikuler
+                </button>
+                <button onclick="showPage('galeri')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white" data-target="galeri">
+                    <i class="fa-solid fa-images mr-2"></i> Galeri
+                </button>
+                <button onclick="showPage('video')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white" data-target="video">
+                    <i class="fa-solid fa-video mr-2"></i> Video
+                </button>
+                <button onclick="showPage('prestasi')" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white" data-target="prestasi">
+                    <i class="fa-solid fa-trophy mr-2"></i> Prestasi
+                </button>
+            </nav>
+
+            <!-- Actions -->
+            <div class="flex items-center space-x-3">
+                <button id="darkModeToggle" onclick="toggleDarkMode()" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-moon dark:hidden"></i>
+                    <i class="fa-solid fa-sun hidden dark:block"></i>
+                </button>
+                <button onclick="logout()" title="Keluar Akun" class="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-950/40 flex items-center justify-center text-red-600 dark:text-red-400 hover:scale-105 transition-transform">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </button>
+                <button onclick="toggleMobileMenu()" class="md:hidden w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden px-4 pt-2 pb-4 border-t border-slate-200 dark:border-slate-800 space-y-1">
+            <button onclick="showPage('beranda'); toggleMobileMenu()" class="w-full text-left px-4 py-2 rounded-xl text-sm font-semibold text-emerald-600 bg-emerald-50 dark:bg-emerald-950/50">Beranda</button>
+            <button onclick="showPage('kokurikuler'); toggleMobileMenu()" class="w-full text-left px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400">Kokurikuler</button>
+            <button onclick="showPage('galeri'); toggleMobileMenu()" class="w-full text-left px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400">Galeri</button>
+            <button onclick="showPage('video'); toggleMobileMenu()" class="w-full text-left px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400">Video</button>
+            <button onclick="showPage('prestasi'); toggleMobileMenu()" class="w-full text-left px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400">Prestasi</button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="flex-grow">
+
+        <!-- ================= PAGE: BERANDA ================= -->
+        <div id="page-beranda" class="page-section space-y-16 py-8">
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+                <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 text-xs sm:text-sm font-semibold animate-pulse">
+                    <i class="fa-solid fa-sparkles"></i>
+                    <span>Museum Digital Kokurikuler 2026/2027</span>
+                </div>
+                <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white max-w-4xl mx-auto leading-tight">
+                    Berkarya, Berprestasi, & <span class="text-emerald-600 dark:text-emerald-400">Menginspirasi</span>
+                </h1>
+                <p class="text-base sm:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+                    Selamat datang di galeri digital kegiatan kokurikuler Minat dan Bakat Kelas VI SD Islam Al Falah Jambi.
+                </p>
+
+                <!-- Search & Filter Bar -->
+                <div class="max-w-xl mx-auto pt-4">
+                    <div class="relative flex items-center shadow-xl rounded-2xl overflow-hidden bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                        <span class="absolute left-4 text-slate-400">
+                            <i class="fa-solid fa-magnifying-glass text-lg"></i>
+                        </span>
+                        <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="Cari kelompok, karya, atau kegiatan (misal: IT, Dance)..." class="w-full py-4 pl-12 pr-4 bg-transparent text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none text-sm sm:text-base">
+                        <button onclick="handleSearch(document.getElementById('searchInput').value)" class="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-4 font-semibold text-sm transition-colors">
+                            Cari
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Statistik berdasarkan data dokumentasi yang tersedia -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto pt-8">
+                    <div class="p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm text-center">
+                        <div class="text-3xl sm:text-4xl font-extrabold text-emerald-600 dark:text-emerald-400 counter" data-target="12">0</div>
+                        <div class="text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">Kelompok</div>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm text-center">
+                        <div class="text-3xl sm:text-4xl font-extrabold text-emerald-600 dark:text-emerald-400 counter" data-target="4">0</div>
+                        <div class="text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">Video tersedia</div>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm text-center">
+                        <div class="text-3xl sm:text-4xl font-extrabold text-emerald-600 dark:text-emerald-400 counter" data-target="0">0</div>
+                        <div class="text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">Foto dokumentasi</div>
+                    </div>
+                    <div class="p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm text-center">
+                        <div class="text-3xl sm:text-4xl font-extrabold text-emerald-600 dark:text-emerald-400 counter" data-target="4">0</div>
+                        <div class="text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">Karya terdata</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Kategori Kokurikuler Cards -->
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">Kelompok Kokurikuler</h2>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm mt-1">Pilih kelompok untuk melihat detail karya dan dokumentasi</p>
+                    </div>
+                    <button onclick="showPage('kokurikuler')" class="text-emerald-600 dark:text-emerald-400 font-semibold text-sm hover:underline flex items-center space-x-1">
+                        <span>Lihat Semua</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div id="categoryCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+            </section>
+        </div>
+
+        <!-- ================= PAGE: KOKURIKULER (LIST) ================= -->
+        <div id="page-kokurikuler" class="page-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+            <div>
+                <h1 class="text-3xl font-extrabold tracking-tight">12 Kelompok Kokurikuler Kelas VI</h1>
+                <p class="text-slate-500 dark:text-slate-400 text-sm mt-1">Seluruh bidang minat dan bakat siswa tahun ajaran 2026/2027</p>
+            </div>
+            <div id="fullCategoryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </div>
+
+        <!-- ================= PAGE: DETAIL KELOMPOK ================= -->
+        <div id="page-detail" class="page-section hidden max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+            <button onclick="showPage('kokurikuler')" class="inline-flex items-center space-x-2 text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Kembali ke Daftar Kokurikuler</span>
+            </button>
+            <div id="detailContentContainer" class="space-y-8"></div>
+        </div>
+
+        <!-- ================= PAGE: GALERI PINTEREST STYLE ================= -->
+        <div id="page-galeri" class="page-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+            <div>
+                <h1 class="text-3xl font-extrabold tracking-tight">Galeri Dokumentasi Kelompok</h1>
+                <p class="text-slate-500 dark:text-slate-400 text-sm mt-1">Dokumentasi foto asli dari setiap kelompok kokurikuler</p>
+            </div>
+            <div class="masonry-grid" id="pinterestGallery"></div>
+        </div>
+
+        <!-- ================= PAGE: VIDEO ================= -->
+        <div id="page-video" class="page-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+            <div>
+                <h1 class="text-3xl font-extrabold tracking-tight">Koleksi Video Kegiatan</h1>
+                <p class="text-slate-500 dark:text-slate-400 text-sm mt-1">Video kegiatan yang telah dikirimkan oleh kelompok</p>
+            </div>
+            <div id="videoGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+
+        <!-- ================= PAGE: PRESTASI ================= -->
+        <div id="page-prestasi" class="page-section hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+            <div>
+                <h1 class="text-3xl font-extrabold tracking-tight">Prestasi & Penghargaan</h1>
+                <p class="text-slate-500 dark:text-slate-400 text-sm mt-1">Daftar piala dan kejuaraan yang diraih siswa-siswi Al Falah</p>
+            </div>
+            <div id="prestasiList" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </div>
+
+        <!-- ================= PAGE: PROFIL SISWA ================= -->
+        <div id="page-profil-siswa" class="page-section hidden max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+            <button onclick="history.back()" class="inline-flex items-center space-x-2 text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Kembali</span>
+            </button>
+            <div id="profilSiswaContainer" class="bg-white dark:bg-slate-800 rounded-3xl p-8 border border-slate-200 dark:border-slate-700 shadow-lg space-y-6"></div>
+        </div>
+
+    </main>
+
+    <!-- LIGHTBOX MODAL -->
+    <div id="lightboxModal" class="fixed inset-0 z-50 bg-black/90 hidden items-center justify-center p-4">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white text-3xl hover:text-emerald-400 transition-colors">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="max-w-4xl max-h-[90vh] overflow-hidden rounded-2xl flex flex-col items-center">
+            <img id="lightboxImage" src="" alt="Lightbox Preview" class="max-w-full max-h-[75vh] object-contain rounded-xl">
+            <p id="lightboxCaption" class="text-white text-center mt-4 text-base font-semibold"></p>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-center sm:text-left gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center text-white font-bold text-lg">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div>
+                    <p class="font-bold text-sm">Galeri Kokurikuler SD Islam Al Falah</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Tahun Ajaran 2026/2027 • Museum Digital Siswa</p>
+                </div>
+            </div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">
+                Dibuat dengan ❤️ oleh Tim Minat & Bakat IT Al Falah.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        const kelompokData = [
+            {
+                id: "menulis-cerita", nama: "Kelompok Menulis Cerita", icon: "fa-book-open",
+                logo: "https://iili.io/oqaF4F2.png",
+                deskripsiSingkat: "Kelompok yang berfokus pada kegiatan menulis cerita.",
+                ketua: "Icha", anggota: ["Vira", "Raisa"],
+                tentang: "Kelompok Menulis Cerita merupakan salah satu kelompok kokurikuler Minat dan Bakat Kelas VI.",
+                video: "", galeri: [], karya: [], prestasi: ""
+            },
+            {
+                id: "menyanyi", nama: "Kelompok Menyanyi", icon: "fa-microphone",
+                logo: "https://iili.io/oqaFvZG.jpg",
+                deskripsiSingkat: "Kelompok yang berfokus pada kegiatan menyanyi.",
+                ketua: "Kindi", anggota: ["Fatih"],
+                tentang: "Kelompok Menyanyi merupakan salah satu kelompok kokurikuler Minat dan Bakat Kelas VI.",
+                video: "https://drive.google.com/file/d/1yVSk38Xg_AMR_bZF1l-OZQkcSoook3pc/preview", videoOpen: "https://drive.google.com/file/d/1yVSk38Xg_AMR_bZF1l-OZQkcSoook3pc/view?usp=sharing", galeri: [], karya: [], prestasi: ""
+            },
+            {
+                id: "dance", nama: "Kelompok Dance", icon: "fa-music",
+                logo: "https://iili.io/oqaFjaI.jpg",
+                deskripsiSingkat: "Kelompok yang berfokus pada kegiatan dance.",
+                ketua: "Alveena", anggota: ["Sila", "Qeyla", "Aiyla"],
+                tentang: "Kelompok Dance merupakan salah satu kelompok kokurikuler Minat dan Bakat Kelas VI.",
+                video: "", galeri: [], karya: [], prestasi: ""
+            },
+            {
+                id: "memasak-1", nama: "Kelompok Memasak 1", icon: "fa-utensils",
+                logo: "https://iili.io/oqaFEZJ.jpg",
+                deskripsiSingkat: "Kelompok yang berfokus pada kegiatan memasak.",
+                ketua: "Carissa", anggota: ["Najwa", "Assyifa", "Keysha", "Dhyas"],
+                tentang: "Kelompok Memasak 1 merupakan salah satu kelompok kokurikuler Minat dan Bakat Kelas VI.",
+                video: "https://drive.google.com/file/d/1IiF6uizJa6FpAWy9_yR7GTjwzxYs-I7u/preview", videoOpen: "https://drive.google.com/file/d/1IiF6uizJa6FpAWy9_yR7GTjwzxYs-I7u/view?usp=sharing", galeri: [], karya: [], prestasi: ""
+            },
+            {
+                id: "memasak-2", nama: "Kelompok Memasak 2", icon: "fa-bowl-food",
+                logo: "https://iili.io/oqaFUG4.jpg",
+                deskripsiSingkat: "Kelompok yang berfokus pada kegiatan memasak.",
+                ketua: "Bilqis", anggota: ["Sheena", "Khlaisa", "Ulya", "Maurine"],
+                tentang: "Kelompok Memasak 2 merupakan salah satu kelompok kokurikuler Minat dan Bakat Kelas VI.",
+                video: "", galeri: [], karya: [], prestasi: ""
+            },
+            {
+                id: "menggambar-1", nama: "Kelompok Menggambar 1", icon: "fa-palette",
+                logo: "https://iili.io/oqaFeun.jpg",
+                deskripsiSingkat: "Kelompok yang berfokus pada kegiatan menggambar.",
+                ketua: "Naura", anggota: ["Almee", "Dinda", "Habibie", "Syamil", "Endar"],
+                tentang: "Kelompok Menggambar 1 merupakan salah satu kelompok kokurikuler Minat dan Bakat Kelas VI.",
+                video: "", galeri: [], karya: [], prestasi: ""
+            },
+            {
+                id: "menggambar-2", nama: "Kelompok Menggambar 2", icon: "fa-paintbrush",
+                logo: "https://iili.io/oqaFh3N.jpg",
+                deskripsiSingkat: "Kelompok yang berfokus pada kegiatan menggambar.",
+                ketua: "Qisya", anggota: ["Zizi", "Dipa", "Junai", "Kayla", "Aal", "Noval"],
+                tentang: "Kelompok Menggambar 2 merupakan salah satu kelompok kokurikuler Minat dan Bakat Kelas VI.",
+                video: "", galeri: [], karya: [], prestasi: ""
+            },
+            {
+                id: "it", nama: "Kelompok IT", icon: "fa-laptop-code",
+                logo: "https://iili.io/oqaFVGR.jpg",
+                deskripsiSingkat: "Kelompok yang berfokus pada bidang teknologi informasi.",
+                ketua: "Alvaro", anggota: ["Mumtaz", "Mangku"],
+                tentang: "Kelompok IT merupakan salah satu kelompok kokurikuler Minat dan Bakat Kelas VI.",
+                video: "", galeri: [], karya: [], prestasi: ""
+            },
+            {
+                id: "olahraga-1", nama: "Kelompok Olahraga 1", icon: "fa-futbol",
+                logo: "https://iili.io/oqaFSnf.jpg",
+                deskripsiSingkat: "Kelompok yang berfokus pada kegiatan olahraga.",
+                ketua: "Zeva", anggota: ["Zahra", "Abidzar", "Zeya", "Musa", "Denisa"],
+                tentang: "Kelompok Olahraga 1 merupakan salah satu kelompok kokurikuler Minat dan Bakat Kelas VI.",
+                video: "https://drive.google.com/file/d/1lpcVWs_BHa1mXcw9K2BLpoLCTGMqBGPR/preview", videoOpen: "https://drive.google.com/file/d/1lpcVWs_BHa1mXcw9K2BLpoLCTGMqBGPR/view?usp=sharing", galeri: [], karya: [], prestasi: ""
+            },
+            {
+                id: "olahraga-2", nama: "Kelompok Olahraga 2", icon: "fa-basketball",
+                logo: "https://iili.io/oqaFwvt.jpg",
+                deskripsiSingkat: "Kelompok yang berfokus pada kegiatan olahraga.",
+                ketua: "Dzaka", anggota: ["Daffa", "Ammar", "Hanif", "Nabil", "Qatar", "Nevan"],
+                tentang: "Kelompok Olahraga 2 merupakan salah satu kelompok kokurikuler Minat dan Bakat Kelas VI.",
+                video: "https://drive.google.com/file/d/1IQ9Fz4Vrh7sKBiulSUR_IC4kOUQNoIGD/preview", videoOpen: "https://drive.google.com/file/d/1IQ9Fz4Vrh7sKBiulSUR_IC4kOUQNoIGD/view?usp=sharing", galeri: [], karya: [], prestasi: ""
+            },
+            {
+                id: "olahraga-3", nama: "Kelompok Olahraga 3", icon: "fa-medal",
+                logo: "https://iili.io/oqaFMCv.jpg",
+                deskripsiSingkat: "Kelompok yang berfokus pada kegiatan olahraga.",
+                ketua: "Habibie", anggota: ["Kiara", "Nadhif", "Davin", "Abrar", "Bima", "Nugi"],
+                tentang: "Kelompok Olahraga 3 merupakan salah satu kelompok kokurikuler Minat dan Bakat Kelas VI.",
+                video: "", galeri: [], karya: [], prestasi: ""
+            },
+            {
+                id: "diy", nama: "Kelompok DIY", icon: "fa-scissors",
+                logo: "https://iili.io/oqaF1ja.jpg",
+                deskripsiSingkat: "Kelompok yang berfokus pada kegiatan kreativitas DIY.",
+                ketua: "Nisa", anggota: ["Kansa", "Viola"],
+                tentang: "Kelompok DIY merupakan salah satu kelompok kokurikuler Minat dan Bakat Kelas VI.",
+                video: "", galeri: [], karya: [], prestasi: ""
+            }
+        ];
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderCategoryCards();
+            renderPinterestGallery();
+            renderVideoGrid();
+            renderPrestasiList();
+            initCounters();
+        });
+
+        // Validasi Username & Password + Pop up Admin
+        function handleLogin(event) {
+            event.preventDefault();
+            const usernameInput = document.getElementById('loginUsername').value.trim();
+            const passwordInput = document.getElementById('loginPassword').value.trim();
+            const errorElement = document.getElementById('loginError');
+
+            // Login demo bawaan. Untuk keamanan produksi, pindahkan validasi ke server.
+            if (usernameInput === "KOKURIKULER 26/27" && passwordInput === "koksdiaf2627") {
+                errorElement.classList.add('hidden');
+                document.getElementById('page-login').classList.add('hidden');
+                showPage('beranda');
+            } else {
+                errorElement.classList.remove('hidden');
+            }
+        }
+
+        function logout() {
+            document.getElementById('loginUsername').value = '';
+            document.getElementById('loginPassword').value = '';
+            document.getElementById('loginError').classList.add('hidden');
+            document.getElementById('page-login').classList.remove('hidden');
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(el => el.classList.add('hidden'));
+            const targetPage = document.getElementById(`page-${pageId}`);
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if(btn.dataset.target === pageId) {
+                    btn.className = "nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all text-emerald-600 bg-emerald-50 dark:bg-emerald-950/50 dark:text-emerald-400";
+                } else {
+                    btn.className = "nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white";
+                }
+            });
+        }
+
+        function renderCategoryCards() {
+            const grid = document.getElementById('categoryCardsGrid');
+            const fullGrid = document.getElementById('fullCategoryGrid');
+            const html = kelompokData.map(item => `
+                <button type="button" onclick="openDetail('${item.id}')" class="group text-left bg-white dark:bg-slate-800 rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                    <div class="p-5 flex items-center justify-center bg-slate-50 dark:bg-slate-900/50 min-h-56">
+                        <img src="${item.logo}" alt="Logo ${item.nama}" loading="lazy" class="w-44 h-44 object-contain group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="p-5 space-y-3 flex-1">
+                        <h3 class="font-extrabold text-lg text-slate-900 dark:text-white">${item.nama}</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Ketua: <strong>${item.ketua}</strong></p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">${item.anggota.length + 1} siswa terdaftar</p>
+                        <span class="inline-flex items-center gap-2 text-xs font-bold text-emerald-600 dark:text-emerald-400">Lihat kelompok <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </button>
+            `).join('');
+            if (grid) grid.innerHTML = html;
+            if (fullGrid) fullGrid.innerHTML = html;
+        }
+
+        function openDetail(id) {
+            const item = kelompokData.find(k => k.id === id);
+            if (!item) return;
+            showPage('detail');
+            const container = document.getElementById('detailContentContainer');
+            const members = item.anggota.map(name => `<span class="px-3 py-2 bg-slate-100 dark:bg-slate-700 rounded-xl text-sm font-semibold">${name}</span>`).join('');
+            const videoSection = item.video ? `
+                <section class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+                    <h3 class="font-bold text-lg">Video Kegiatan</h3>
+                    <div class="rounded-2xl overflow-hidden aspect-video bg-slate-900"><iframe class="w-full h-full" src="${item.video}" title="Video ${item.nama}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+                    <a href="${item.videoOpen || item.video.replace('/preview', '/view?usp=sharing')}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition-colors"><i class="fa-solid fa-arrow-up-right-from-square"></i> Buka Video di Google Drive</a>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Jika video tidak tampil di halaman ini, buka langsung melalui Google Drive.</p>
+                </section>` : '';
+            container.innerHTML = `
+                <div class="rounded-3xl overflow-hidden bg-gradient-to-br from-emerald-100 via-white to-sky-100 dark:from-slate-800 dark:via-slate-900 dark:to-emerald-950 p-6 sm:p-10 text-center border border-slate-200 dark:border-slate-700">
+                    <img src="${item.logo}" alt="Logo ${item.nama}" class="w-48 h-48 sm:w-56 sm:h-56 object-contain mx-auto drop-shadow-lg">
+                    <h1 class="text-2xl sm:text-4xl font-extrabold mt-4 text-slate-900 dark:text-white">${item.nama}</h1>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">Kokurikuler Minat dan Bakat • Kelas VI • 2026/2027</p>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <section class="lg:col-span-2 bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-5">
+                        <div><h2 class="font-bold text-lg">Tentang Kelompok</h2><p class="text-sm text-slate-600 dark:text-slate-300 mt-2">${item.tentang}</p></div>
+                        <div><h3 class="font-bold text-lg">Anggota Kelompok</h3><div class="flex flex-wrap gap-2 mt-3">${members}</div></div>
+                        <div class="pt-3 border-t border-slate-100 dark:border-slate-700"><span class="text-xs text-slate-500 dark:text-slate-400">Ketua Kelompok</span><p class="font-bold text-emerald-700 dark:text-emerald-400">${item.ketua}</p></div>
+                        <div class="pt-3 border-t border-slate-100 dark:border-slate-700"><h3 class="font-bold">Hasil Karya</h3><p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Belum ada karya yang dikirimkan.</p></div>
+                    </section>
+                    <div class="space-y-6">${videoSection}</div>
+                </div>
+            `;
+        }
+
+        function renderPinterestGallery() {
+            const container = document.getElementById('pinterestGallery');
+            if (container) container.innerHTML = `<div class="col-span-full text-center py-16 px-4 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700"><i class="fa-regular fa-images text-4xl text-slate-400"></i><h3 class="font-bold text-lg mt-4">Belum ada foto dokumentasi</h3><p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Foto akan ditampilkan di sini setelah dikirimkan oleh kelompok.</p></div>`;
+        }
+
+        function renderVideoGrid() {
+            const container = document.getElementById('videoGrid');
+            const available = kelompokData.filter(k => k.video);
+            if (!container) return;
+            if (!available.length) {
+                container.innerHTML = `<p class="col-span-full text-center py-12 text-slate-500">Belum ada video yang tersedia.</p>`;
+                return;
+            }
+            container.innerHTML = available.map(k => `
+                <article class="bg-white dark:bg-slate-800 rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-sm">
+                    <div class="aspect-video bg-slate-900"><iframe class="w-full h-full" src="${k.video}" title="Video ${k.nama}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+                    <div class="p-5"><h3 class="font-bold text-lg">${k.nama}</h3><p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Dokumentasi video kokurikuler</p><a href="${k.videoOpen || k.video.replace('/preview', '/view?usp=sharing')}" target="_blank" rel="noopener noreferrer" class="mt-4 inline-flex items-center gap-2 text-sm font-bold text-emerald-600 dark:text-emerald-400 hover:underline"><i class="fa-solid fa-arrow-up-right-from-square"></i> Buka di Google Drive</a></div>
+                </article>
+            `).join('');
+        }
+
+        function renderPrestasiList() {
+            const container = document.getElementById('prestasiList');
+            if (container) container.innerHTML = `<div class="col-span-full text-center py-16 px-4 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700"><i class="fa-solid fa-trophy text-4xl text-slate-400"></i><h3 class="font-bold text-lg mt-4">Data prestasi belum tersedia</h3><p class="text-sm text-slate-500 dark:text-slate-400 mt-2">Informasi prestasi akan ditambahkan setelah ada data resmi.</p></div>`;
+        }
+
+        function openProfilSiswa(namaSiswa) {
+            // Profil siswa hanya akan ditampilkan jika data profil asli sudah tersedia.
+            const container = document.getElementById('profilSiswaContainer');
+            if (container) container.innerHTML = `<p class="text-center text-sm text-slate-500">Profil siswa untuk ${namaSiswa} belum tersedia.</p>`;
+            showPage('profil-siswa');
+        }
+
+        function handleSearch(query) {
+            const q = query.toLowerCase().trim();
+            if (!q) { showPage('beranda'); return; }
+            showPage('kokurikuler');
+            const fullGrid = document.getElementById('fullCategoryGrid');
+            const filtered = kelompokData.filter(item => item.nama.toLowerCase().includes(q) || item.ketua.toLowerCase().includes(q) || item.anggota.some(n => n.toLowerCase().includes(q)));
+            if (!filtered.length) {
+                fullGrid.innerHTML = `<div class="col-span-full text-center py-16 text-slate-400 font-semibold">Tidak ditemukan kelompok atau anggota dengan kata kunci "${query}".</div>`;
+                return;
+            }
+            fullGrid.innerHTML = filtered.map(item => `
+                <button type="button" onclick="openDetail('${item.id}')" class="group text-left bg-white dark:bg-slate-800 rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-xl transition-all flex flex-col">
+                    <div class="p-5 flex items-center justify-center bg-slate-50 dark:bg-slate-900/50 min-h-56"><img src="${item.logo}" alt="Logo ${item.nama}" class="w-44 h-44 object-contain"></div>
+                    <div class="p-5"><h3 class="font-extrabold text-lg">${item.nama}</h3><p class="text-xs text-slate-500 mt-2">Ketua: ${item.ketua}</p><span class="inline-block text-xs font-bold text-emerald-600 mt-3">Lihat kelompok →</span></div>
+                </button>
+            `).join('');
+        }
+
+        function openLightbox(url, caption) {
+            const modal = document.getElementById('lightboxModal');
+            const img = document.getElementById('lightboxImage');
+            const cap = document.getElementById('lightboxCaption');
+            img.src = url;
+            cap.innerText = caption;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightboxModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        function initCounters() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                let count = 0;
+                const speed = target / 30;
+                const updateCount = () => {
+                    count += speed;
+                    if(count < target) {
+                        counter.innerText = Math.ceil(count);
+                        setTimeout(updateCount, 40);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        }
+    </script>
+</body>
+</html>
